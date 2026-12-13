@@ -6,5 +6,11 @@
   "description": "Injects a custom identity, voice, and epistemic guidelines into pi's system prompt.",
   "pi": {
     "extensions": ["./index.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
   }
 }

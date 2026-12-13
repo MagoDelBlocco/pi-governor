@@ -91,7 +91,7 @@ Anchor on options fields and section tags, never on prose inside rendered prompt
 governor/
 ├── index.ts          # Extension source (identity, voice, guidelines, guideline injection)
 ├── package.json      # Extension manifest (declares ./index.ts as the entry point)
-├── tsconfig.json     # TypeScript config (types only; pi supplies the package at runtime)
+├── tsconfig.json     # TypeScript config (types only; npm supplies them for local checks)
 └── README.md         # This file
 ```
 
@@ -107,4 +107,4 @@ The extension activates automatically when present in `~/.pi/agent/extensions/go
 | Persona missing, no warning | Pi renamed or repurposed `promptGuidelines` | Check `BuildSystemPromptOptions` in pi's `dist/core/system-prompt.js` (`normalizeBuildSystemPromptOptions`) and update `index.ts` |
 | Persona appears twice | Broken dedup guard (`VOICE_MARKER`) | Verify `promptGuidelines.some(…)` still matches the liturgy's sentinel |
 | Extension not loading | Wrong directory name or missing `index.ts` | Verify path is `~/.pi/agent/extensions/governor/index.ts`, then `/reload` |
-| Type errors on another machine | `tsconfig.json` path assumes `~/.pi` + `~/.npm-global` layout | Adjust the relative `paths` mapping to your pi install location |
+| Type errors after a fresh checkout | Development packages are not installed | Run `npm install`, then `npx tsc --noEmit` |
